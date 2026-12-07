@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PetBorrow - Adopt Me Pet Borrowing</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="top-nav">
+      <span class="logo">PetBorrow</span>
+      <ul class="nav-links">
+        <li><a href="#pets">Pets</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#request">Borrow</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero">
+      <div class="hero-text">
+        <h1>PetBorrow</h1>
+        <p class="tagline">Borrow your dream Adopt Me pet for a day or two. Show it off, snap a screenshot, or use it in your next roleplay.</p>
+        <a class="button" href="#pets">Browse Pets</a>
+      </div>
+
+      <!-- Replace this placeholder with your Adopt Me banner image.
+           Save your image as images/adopt-me-banner.png (the src below already points to it).
+           If the image file is missing, the placeholder box is shown instead. -->
+      <div class="hero-image image-with-fallback">
+        <img src="./images/adopt-me-banner.png" alt="Adopt Me themed banner" class="real-image">
+        <div class="placeholder">
+          <span class="placeholder-emoji">🐾</span>
+          <span>Your Adopt Me banner goes here</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Available pets -->
+    <section id="pets" class="section">
+      <h2>Available Pets</h2>
+
+      <div class="pet-grid">
+
+        <article class="pet-card">
+          <div class="pet-image image-with-fallback">
+            <!-- Replace with your own image: images/shadow-dragon.png -->
+            <img src="./images/shadow-dragon.png" alt="Shadow Dragon" class="real-image">
+            <div class="placeholder"><span class="placeholder-emoji">🐉</span></div>
+          </div>
+          <h3>Shadow Dragon</h3>
+          <p class="rarity rarity-legendary">Legendary</p>
+          <p class="pet-description">A dark, mysterious dragon that looks great in screenshots.</p>
+          <p class="price-line">Fee: <strong>50 coins</strong></p>
+          <p class="price-line">Collateral: <strong>200 coins</strong></p>
+          <button type="button" class="button borrow-button" data-pet="shadow-dragon">Borrow This Pet</button>
+        </article>
+
+        <article class="pet-card">
+          <div class="pet-image image-with-fallback">
+            <!-- Replace with your own image: images/frost-dragon.png -->
+            <img src="./images/frost-dragon.png" alt="Frost Dragon" class="real-image">
+            <div class="placeholder"><span class="placeholder-emoji">❄️</span></div>
+          </div>
+          <h3>Frost Dragon</h3>
+          <p class="rarity rarity-legendary">Legendary</p>
+          <p class="pet-description">An icy blue dragon that fits any winter roleplay.</p>
+          <p class="price-line">Fee: <strong>40 coins</strong></p>
+          <p class="price-line">Collateral: <strong>150 coins</strong></p>
+          <button type="button" class="button borrow-button" data-pet="frost-dragon">Borrow This Pet</button>
+        </article>
+
+        <article class="pet-card">
+          <div class="pet-image image-with-fallback">
+            <!-- Replace with your own image: images/bat-dragon.png -->
+            <img src="./images/bat-dragon.png" alt="Bat Dragon" class="real-image">
+            <div class="placeholder"><span class="placeholder-emoji">🦇</span></div>
+          </div>
+          <h3>Bat Dragon</h3>
+          <p class="rarity rarity-legendary">Legendary</p>
+          <p class="pet-description">A spooky flying dragon that is popular for showing off.</p>
+          <p class="price-line">Fee: <strong>35 coins</strong></p>
+          <p class="price-line">Collateral: <strong>120 coins</strong></p>
+          <button type="button" class="button borrow-button" data-pet="bat-dragon">Borrow This Pet</button>
+        </article>
+
+        <article class="pet-card">
+          <div class="pet-image image-with-fallback">
+            <!-- Replace with your own image: images/owl.png -->
+            <img src="./images/owl.png" alt="Owl" class="real-image">
+            <div class="placeholder"><span class="placeholder-emoji">🦉</span></div>
+          </div>
+          <h3>Owl</h3>
+          <p class="rarity rarity-ultra-rare">Ultra-Rare</p>
+          <p class="pet-description">A calm, wise pet that is great for everyday gameplay.</p>
+          <p class="price-line">Fee: <strong>15 coins</strong></p>
+          <p class="price-line">Collateral: <strong>60 coins</strong></p>
+          <button type="button" class="button borrow-button" data-pet="owl">Borrow This Pet</button>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Borrowing rules -->
+    <section id="how-it-works" class="section section-lavender">
+      <h2>How Borrowing Works</h2>
+      <ol class="steps-list">
+        <li>Choose an available pet.</li>
+        <li>Enter your Roblox username.</li>
+        <li>Select your borrowing duration (1 to 3 days).</li>
+        <li>Review the borrowing fee and collateral.</li>
+        <li>Submit your request.</li>
+        <li>After a successful request, use the "Join Private Server" button.</li>
+      </ol>
+
+      <div class="rules-box">
+        <h3>Return deadline and collateral</h3>
+        <p>Your return date must match your duration. A 2-day borrow that starts on December 10 must be returned on December 12.</p>
+        <p>Collateral is a deposit that would be given back when the pet is returned on time.</p>
+      </div>
+    </section>
+
+    <!-- Borrowing request form -->
+    <section id="request" class="section">
+      <h2>Borrowing Request Form</h2>
+      <p class="section-intro">Fill in the form below. Fields marked with * are required. Never enter your Roblox password. We only ask for your username.</p>
+
+      <form id="borrow-form" class="borrow-form">
+
+        <div class="form-row">
+          <label for="username">Roblox Username *</label>
+          <input type="text" id="username" name="username" placeholder="Example: PetLover123" required>
+          <small>3 to 20 letters, numbers, or underscores.</small>
+        </div>
+
+        <div class="form-row">
+          <label for="pet">Select a Pet *</label>
+          <select id="pet" name="pet" required>
+            <option value="">-- Choose a pet --</option>
+            <option value="shadow-dragon">Shadow Dragon</option>
+            <option value="frost-dragon">Frost Dragon</option>
+            <option value="bat-dragon">Bat Dragon</option>
+            <option value="owl">Owl</option>
+          </select>
+        </div>
+
+        <!-- This box updates automatically when a pet is selected -->
+        <div class="price-box" id="price-box">
+          <p>Borrowing fee: <strong id="fee-display">Select a pet</strong></p>
+          <p>Collateral (deposit): <strong id="collateral-display">Select a pet</strong></p>
+        </div>
+
+        <div class="form-row">
+          <label for="duration">Borrowing Duration *</label>
+          <select id="duration" name="duration" required>
+            <option value="">-- Choose duration --</option>
+            <option value="1">1 day</option>
+            <option value="2">2 days</option>
+            <option value="3">3 days</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="start-date">Borrowing Start Date *</label>
+          <input type="date" id="start-date" name="start-date" required>
+        </div>
+
+        <div class="form-row">
+          <label for="return-date">Return Date *</label>
+          <input type="date" id="return-date" name="return-date" required>
+        </div>
+
+        <div class="form-row">
+          <label for="purpose">Purpose of Borrowing *</label>
+          <select id="purpose" name="purpose" required>
+            <option value="">-- Choose a purpose --</option>
+            <option value="Flexing/showing off">Flexing/showing off</option>
+            <option value="Screenshots">Screenshots</option>
+            <option value="Roleplaying">Roleplaying</option>
+            <option value="General gameplay">General gameplay</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-row checkbox-row">
+          <input type="checkbox" id="agree" name="agree" required>
+          <label for="agree">I understand the borrowing and return rules. *</label>
+        </div>
+
+        <div class="button-row">
+          <button type="submit" class="button">Submit Request</button>
+          <button type="reset" class="button button-secondary" id="clear-button">Clear Form</button>
+        </div>
+      </form>
+
+      <!-- Error messages appear here (hidden until needed) -->
+      <div id="error-box" class="message error-message hidden" tabindex="-1" role="alert">
+        <h3>Please fix the following:</h3>
+        <ul id="error-list"></ul>
+      </div>
+
+      <!-- Success message and confirmation summary appear here (hidden until needed) -->
+      <div id="confirmation-box" class="message success-message hidden" tabindex="-1">
+        <h3>Request submitted!</h3>
+        <p>Thank you! Here is your borrowing summary. The real has been reserved or transferred.</p>
+
+        <dl class="summary-list">
+          <dt>Roblox username</dt>
+          <dd id="out-username"></dd>
+          <dt>Selected pet</dt>
+          <dd id="out-pet"></dd>
+          <dt>Borrowing duration</dt>
+          <dd id="out-duration"></dd>
+          <dt>Start date</dt>
+          <dd id="out-start"></dd>
+          <dt>Return date (deadline)</dt>
+          <dd id="out-return"></dd>
+          <dt>Purpose</dt>
+          <dd id="out-purpose"></dd>
+          <dt>Borrowing fee</dt>
+          <dd id="out-fee"></dd>
+          <dt>Collateral</dt>
+          <dd id="out-collateral"></dd>
+        </dl>
+
+        <button type="button" class="button" id="server-button">Join Private Server</button>
+        <p id="server-note" class="server-note"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+  <p>© 2026 PetBorrow</p>
+  </footer>
+
+</body>
+</html>
